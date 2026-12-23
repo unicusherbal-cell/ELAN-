@@ -1,1 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111317">
+  <meta name="description" content="Meet beyond the swipe. ELAN is a more intentional way to make meaningful connections.">
+  <title>ELAN — Meet Beyond the Swipe</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #111317;
+      --panel: #191c21;
+      --panel-light: #22262c;
+      --white: #f5f6f2;
+      --muted: #a4a8a0;
+      --lime: #c8f904;
+      --line: rgba(245, 246, 242, .13);
+      --font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
 
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--white);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .site-header { height: 88px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .wordmark { color: var(--lime); font-size: 19px; font-weight: 850; letter-spacing: .24em; }
+    .nav { display: flex; align-items: center; gap: 34px; color: #d3d5d0; font-size: 13px; }
+    .nav a:not(.nav-cta):hover { color: var(--lime); }
+    .nav-cta { padding: 11px 17px; border: 1px solid var(--line); border-radius: 999px; transition: background .2s, color .2s, border-color .2s; }
+    .nav-cta:hover { color: var(--ink); background: var(--lime); border-color: var(--lime); }
+
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; padding-block: 92px 108px; min-height: 640px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--lime); font-size: 11px; font-weight: 750; letter-spacing: .19em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1 { max-width: 650px; margin: 22px 0 20px; font-size: clamp(52px, 7vw, 82px); line-height: .98; letter-spacing: -.075em; font-weight: 650; }
+    h1 span { color: var(--lime); }
+    .hero-copy { max-width: 460px; margin: 0; color: var(--muted); font-size: 17px; line-height: 1.75; }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 20px; margin-top: 34px; }
+    .button { display: inline-flex; min-height: 52px; align-items: center; justify-content: center; gap: 13px; padding: 0 21px; border-radius: 999px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 750; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); background: #d7ff32; }
+    .button svg { width: 16px; height: 16px; }
+    .text-link { color: #d5d7d2; font-size: 13px; }
+    .text-link:hover { color: var(--lime); }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 30px; color: #858a82; font-size: 11px; }
+    .note-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 12px rgba(200, 249, 4, .55); }
+
+    .visual { position: relative; min-height: 450px; display: grid; place-items: center; isolation: isolate; }
+    .visual::before { content: ""; position: absolute; z-index: -1; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(200,249,4,.12), rgba(200,249,4,0) 68%); }
+    .orbit { position: absolute; width: min(390px, 90%); aspect-ratio: 1; border: 1px solid rgba(200,249,4,.16); border-radius: 50%; transform: rotate(-18deg) scaleY(.63); }
+    .orbit::after { content: ""; position: absolute; right: 12%; top: 16%; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 16px var(--lime); }
+    .profile-card { position: relative; z-index: 1; width: 246px; height: 342px; padding: 12px; border: 1px solid rgba(255,255,255,.16); border-radius: 22px; background: linear-gradient(150deg, #30333a, #1a1d22 74%); box-shadow: 0 28px 80px rgba(0,0,0,.42); transform: rotate(-5deg); }
+    .portrait { position: relative; height: 100%; overflow: hidden; border-radius: 14px; background: linear-gradient(155deg, #f1ae83 0%, #b77860 38%, #394a44 39%, #1c2927 100%); }
+    .portrait::before { content: ""; position: absolute; width: 190px; height: 190px; left: 28px; top: 24px; border-radius: 50%; background: linear-gradient(140deg, #dca07c, #9a5d4c); box-shadow: inset -20px -8px 0 rgba(68,44,40,.16); }
+    .portrait::after { content: ""; position: absolute; width: 230px; height: 160px; left: 8px; bottom: -57px; border-radius: 50% 50% 0 0; background: linear-gradient(100deg, #263c37, #192723); box-shadow: inset 26px 0 0 rgba(255,255,255,.05); }
+    .portrait-shine { position: absolute; z-index: 1; width: 51px; height: 114px; top: 82px; left: 110px; border-radius: 50%; background: rgba(255,222,193,.2); transform: rotate(-25deg); filter: blur(7px); }
+    .card-label { position: absolute; z-index: 2; left: 14px; right: 14px; bottom: 14px; display: flex; align-items: end; justify-content: space-between; }
+    .card-label strong { display: block; font-size: 17px; letter-spacing: -.03em; }
+    .card-label small { display: block; margin-top: 4px; color: rgba(255,255,255,.72); font-size: 10px; }
+    .online { width: 8px; height: 8px; margin-bottom: 5px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 10px rgba(200,249,4,.65); }
+    .floating-card { position: absolute; z-index: 2; display: flex; align-items: center; gap: 11px; padding: 12px 15px; border: 1px solid rgba(255,255,255,.12); border-radius: 13px; background: rgba(29,32,37,.9); box-shadow: 0 14px 40px rgba(0,0,0,.28); backdrop-filter: blur(12px); }
+    .floating-card.top { top: 52px; right: 0; transform: rotate(4deg); }
+    .floating-card.bottom { bottom: 38px; left: 0; transform: rotate(-3deg); }
+    .mini-icon { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; background: rgba(200,249,4,.12); color: var(--lime); }
+    .mini-icon svg { width: 17px; height: 17px; }
+    .floating-card strong { display: block; font-size: 11px; }
+    .floating-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 9px; }
+    .spark { position: absolute; top: 60px; left: 34px; color: var(--lime); font-size: 20px; }
+
+    .section { border-top: 1px solid var(--line); padding-block: 92px; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 32px; margin-bottom: 38px; }
+    .section-heading h2 { max-width: 520px; margin: 15px 0 0; font-size: clamp(34px, 4vw, 49px); letter-spacing: -.06em; line-height: 1.05; font-weight: 600; }
+    .section-heading p { max-width: 330px; margin: 0 0 4px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { min-height: 220px; padding: 25px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, rgba(255,255,255,.035), rgba(255,255,255,.012)); }
+    .feature-number { color: var(--lime); font-size: 11px; font-weight: 700; letter-spacing: .14em; }
+    .feature h3 { margin: 38px 0 10px; font-size: 18px; letter-spacing: -.03em; }
+    .feature p { max-width: 270px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 36px 0 54px; border-top: 1px solid var(--line); }
+    .closing p { margin: 0; color: #8e938a; font-size: 12px; }
+    .closing .wordmark { font-size: 15px; }
+    .footer-note { color: #737870; font-size: 11px; }
+
+    :focus-visible { outline: 2px solid var(--lime); outline-offset: 4px; }
+    @media (max-width: 780px) {
+      .site-header { height: 72px; }
+      .nav { gap: 18px; }
+      .nav a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 20px; padding-block: 70px 72px; }
+      .hero-content { text-align: center; }
+      .hero .eyebrow { justify-content: center; }
+      .hero-copy { margin-inline: auto; }
+      .hero-actions, .hero-note { justify-content: center; }
+      .visual { min-height: 390px; }
+      .profile-card { width: 220px; height: 306px; }
+      .section { padding-block: 68px; }
+      .section-heading { display: block; }
+      .section-heading p { margin-top: 18px; }
+    }
+    @media (max-width: 560px) {
+      .wrap { width: min(100% - 36px, 1120px); }
+      .hero { padding-top: 58px; }
+      h1 { font-size: clamp(48px, 14vw, 68px); }
+      .hero-copy { font-size: 15px; }
+      .visual { min-height: 350px; }
+      .profile-card { width: 196px; height: 274px; }
+      .portrait::before { width: 160px; height: 160px; left: 22px; }
+      .portrait::after { width: 200px; }
+      .floating-card.top { right: -2px; top: 28px; }
+      .floating-card.bottom { left: -3px; bottom: 25px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .feature { min-height: 185px; }
+      .feature h3 { margin-top: 26px; }
+      .closing { align-items: start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#top" aria-label="ELAN home">ELAN</a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#approach">Our approach</a>
+        <a href="#difference">The difference</a>
+        <a class="nav-cta" href="#approach">Meet with intention <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <span class="eyebrow">A different kind of connection</span>
+        <h1 id="hero-title">Meet beyond<br>the <span>swipe.</span></h1>
+        <p class="hero-copy">Your next connection starts with more than a first impression. ELAN makes room for the little things that bring people together.</p>
+        <div class="hero-actions">
+          <a class="button" href="#approach">Discover ELAN <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="text-link" href="#difference">What makes it different?</a>
+        </div>
+        <div class="hero-note"><span class="note-dot" aria-hidden="true"></span> More intention. Better conversations.</div>
+      </div>
+
+      <div class="visual" role="img" aria-label="An illustrated connection profile surrounded by thoughtful conversation prompts">
+        <div class="orbit" aria-hidden="true"></div>
+        <span class="spark" aria-hidden="true">✳</span>
+        <div class="profile-card" aria-hidden="true">
+          <div class="portrait"><span class="portrait-shine"></span>
+            <div class="card-label"><div><strong>Alex, 28</strong><small>Curious about the world</small></div><span class="online"></span></div>
+          </div>
+        </div>
+        <div class="floating-card top" aria-hidden="true">
+          <span class="mini-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M4 5.5h12v8H9l-3.5 2v-2H4v-8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M7 8.5h6M7 10.8h4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg></span>
+          <span><strong>Good questions,</strong><small>great places to start.</small></span>
+        </div>
+        <div class="floating-card bottom" aria-hidden="true">
+          <span class="mini-icon"><svg viewBox="0 0 20 20" fill="none"><path d="M10 16s-6-3.5-6-8a3.3 3.3 0 0 1 6-1.9A3.3 3.3 0 0 1 16 8c0 4.5-6 8-6 8Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          <span><strong>Find your kind</strong><small>of connection.</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Less scrolling, more feeling</span><h2 id="approach-title">Make space for what matters.</h2></div>
+          <p>Dating should feel like getting to know someone—not sorting through a stack of profiles. ELAN puts the conversation back at the center.</p>
+        </div>
+        <div class="feature-grid" id="difference">
+          <article class="feature"><span class="feature-number">01 / REAL TALK</span><h3>Start with substance</h3><p>Thoughtful prompts help you share the stories, quirks, and ideas that make you, you.</p></article>
+          <article class="feature"><span class="feature-number">02 / YOUR PACE</span><h3>Connection, not pressure</h3><p>Take your time. The best beginnings happen when you can show up as yourself.</p></article>
+          <article class="feature"><span class="feature-number">03 / YOUR PEOPLE</span><h3>Meet with intention</h3><p>Look beyond the quick glance and make room for the kind of connection you actually want.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap closing">
+    <a class="wordmark" href="#top" aria-label="ELAN home">ELAN</a>
+    <p>MEET BEYOND THE SWIPE</p>
+    <span class="footer-note">A little more human, by design.</span>
+  </footer>
+</body>
+</html>
